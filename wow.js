@@ -183,3 +183,66 @@
   }
   onScroll();
 })();
+
+/* ===== Portal intro: binary rain + code snippets + name scramble ===== */
+(function () {
+  var intro = document.getElementById('portalIntro');
+  if (!intro || document.documentElement.classList.contains('no-portal')) {
+    if (intro) intro.remove();
+    return;
+  }
+  try { sessionStorage.setItem('portalSeen', '1'); } catch (e) {}
+  var finished = false, raf = null;
+  function finish() {
+    if (finished) return; finished = true;
+    intro.classList.add('done');
+    setTimeout(function () { if (raf) cancelAnimationFrame(raf); intro.remove(); }, 520);
+  }
+  intro.addEventListener('click', finish);
+  window.addEventListener('keydown', finish, { once: true });
+  setTimeout(finish, 1750);
+
+  /* binary rain (texture layer, canvas-drawn, no assets) */
+  var canvas = document.getElementById('portalCanvas');
+  if (canvas) {
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
+    var colW = 22, cols = Math.ceil(W / colW), drops = [];
+    for (var i = 0; i < cols; i++) drops.push(Math.random() * -40);
+    ctx.font = '13px monospace';
+    var last = 0;
+    function rain(ts) {
+      if (finished) return;
+      raf = requestAnimationFrame(rain);
+      if (ts - last < 50) return; last = ts;
+      ctx.fillStyle = 'rgba(8,9,16,0.16)'; ctx.fillRect(0, 0, W, H);
+      for (var c = 0; c < cols; c++) {
+        var ch = Math.random() > 0.5 ? '1' : '0';
+        ctx.fillStyle = Math.random() > 0.92 ? '#dc8cff' : '#69e3ee';
+        ctx.fillText(ch, c * colW, drops[c] * 18);
+        if (drops[c] * 18 > H && Math.random() > 0.94) drops[c] = 0;
+        drops[c]++;
+      }
+    }
+    raf = requestAnimationFrame(rain);
+  }
+
+  /* name resolves from binary scramble */
+  var nameEl = document.getElementById('portalName');
+  if (nameEl) {
+    var target = 'MD. MURSALIN', start = null;
+    function scramble(ts) {
+      if (finished) return;
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1050, 1);
+      var solved = Math.floor(p * target.length), out = '';
+      for (var i = 0; i < target.length; i++) {
+        out += i < solved || target[i] === ' ' || target[i] === '.'
+          ? target[i] : (Math.random() > 0.5 ? '1' : '0');
+      }
+      nameEl.textContent = out;
+      if (p < 1) requestAnimationFrame(scramble); else nameEl.textContent = target;
+    }
+    requestAnimationFrame(scramble);
+  }
+})();

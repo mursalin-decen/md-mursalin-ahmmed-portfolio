@@ -110,3 +110,40 @@ body.loaded .float-chip{animation:chipPop .55s cubic-bezier(0.34,1.56,0.64,1) bo
 body.loaded .chip-code{animation-delay:.55s}
 body.loaded .chip-heart{animation-delay:.67s}
 @media(prefers-reduced-motion:reduce){body.loaded .float-chip{animation:none!important}}
+
+/* CV download button — gradient glow, matches wow design */
+.button-cv{background:linear-gradient(110deg,rgba(161,138,255,.16),rgba(108,207,226,.16));border:1px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px rgba(154,124,255,.55),0 8px 30px rgba(105,227,238,.18);color:#f2efff;position:relative;overflow:hidden}
+.button-cv:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.button-cv:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(105,227,238,.8),0 14px 38px rgba(105,227,238,.35)}
+.button-cv:hover:after{transform:translateX(120%)}
+.nav-cv{color:var(--cyan)!important;font-weight:700}
+@media(max-width:640px){.hero-actions{flex-wrap:wrap}.button-cv{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.button-cv:after{display:none}}
+
+/* ===== Portal intro — binary/code gateway, ~1.8s, once per session =====
+   Motion language (animation-principles + motion-art-direction):
+   hero = portal ring + name resolve; support = code snippets; texture = binary rain.
+   Enter ease cubic-bezier(.16,1,.3,1); exit ease-in cubic-bezier(.7,0,.84,0). */
+html.no-portal .portal-intro{display:none!important}
+.portal-intro{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 50%,#141126 0%,#080910 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;animation:portalFailsafe .01s linear 2.4s forwards}
+@keyframes portalFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.portal-intro.done{animation:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s cubic-bezier(.7,0,.84,0),visibility .45s}
+.portal-intro.done .portal-ring{transform:scale(6);opacity:0;transition:transform .5s cubic-bezier(.7,0,.84,0),opacity .5s}
+#portalCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.portal-snippets{position:absolute;inset:0;font:11px var(--mono);color:#8fd8e8;pointer-events:none}
+.portal-snippets .ps{position:absolute;opacity:0;white-space:nowrap;text-shadow:0 0 12px rgba(105,227,238,.6);animation:psFloat 1.5s cubic-bezier(.16,1,.3,1) forwards}
+.ps1{top:16%;left:8%}.ps2{top:24%;right:7%;animation-delay:.12s}.ps3{top:68%;left:6%;animation-delay:.22s}
+.ps4{top:76%;right:9%;animation-delay:.3s}.ps5{top:10%;left:44%;animation-delay:.06s;color:#b6a0ff}
+.ps6{top:84%;left:38%;animation-delay:.38s}.ps7{top:38%;left:4%;animation-delay:.18s}
+.ps8{top:56%;right:4%;animation-delay:.26s;color:#b6a0ff}
+@keyframes psFloat{0%{opacity:0;transform:translateY(18px)}35%{opacity:.85}100%{opacity:.55;transform:translateY(-14px)}}
+.portal-ring{position:relative;width:190px;height:190px;border-radius:50%;border:2px solid rgba(105,227,238,.75);box-shadow:0 0 45px rgba(105,227,238,.45),inset 0 0 45px rgba(154,124,255,.4);animation:portalOpen 1.15s cubic-bezier(.16,1,.3,1) both}
+.portal-ring i{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(182,160,255,.55);animation:portalSpin 2.4s linear infinite}
+.portal-ring i:nth-child(2){inset:-30px;border-color:rgba(105,227,238,.3);animation-direction:reverse;animation-duration:3.4s}
+.portal-ring i:nth-child(3){inset:16px;border:1px solid rgba(220,140,255,.4)}
+@keyframes portalOpen{0%{transform:scale(.25);opacity:0}55%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes portalSpin{to{transform:rotate(360deg)}}
+.portal-name{margin-top:38px;font:700 clamp(26px,6vw,44px) var(--display);letter-spacing:6px;color:#f2efff;text-shadow:0 0 26px rgba(154,124,255,.8)}
+.portal-sub{margin-top:12px;font:9px var(--mono);letter-spacing:4px;color:#8fd8e8;opacity:0;animation:psFloat 1s cubic-bezier(.16,1,.3,1) .55s forwards}
+@media(max-width:640px){.portal-ring{width:140px;height:140px}.portal-snippets{font-size:9px}.ps2,.ps4{right:3%}.ps3,.ps7{left:3%}}
+@media(prefers-reduced-motion:reduce){.portal-intro{display:none!important}}

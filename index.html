@@ -16,9 +16,27 @@
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="wow.css" />
+<script>try{if(sessionStorage.getItem('portalSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-portal')}catch(e){}</script>
 </head>
 
 <body>
+  <div class="portal-intro" id="portalIntro" aria-hidden="true">
+    <canvas id="portalCanvas"></canvas>
+    <div class="portal-snippets">
+      <span class="ps ps1">public class SensorGuard {</span>
+      <span class="ps ps2">System.out.println("Hello, world");</span>
+      <span class="ps ps3">def audit_permissions(apps):</span>
+      <span class="ps ps4">@Override protected void onCreate()</span>
+      <span class="ps ps5">01010101010</span>
+      <span class="ps ps6">for (App app : installedApps)</span>
+      <span class="ps ps7">print("risk_score =", score)</span>
+      <span class="ps ps8">1100101011010010</span>
+    </div>
+    <div class="portal-ring"><i></i><i></i><i></i></div>
+    <div class="portal-name" id="portalName">MD. MURSALIN</div>
+    <div class="portal-sub">ENTERING THE PORTFOLIO</div>
+  </div>
+  <noscript><style>.portal-intro{display:none!important}</style></noscript>
   <aside class="social-dock" aria-label="Quick social links">
     <a class="dock-link dock-github" href="https://github.com/mursalin-decen" target="_blank" rel="noreferrer"
       aria-label="GitHub"><span class="dock-icon">GH</span><span class="dock-label">GitHub</span></a>
@@ -27,7 +45,7 @@
         class="dock-label">LinkedIn</span></a>
     <a class="dock-link dock-whatsapp" href="https://wa.me/8801911657396" target="_blank" rel="noreferrer"
       aria-label="WhatsApp"><span class="dock-icon">WA</span><span class="dock-label">WhatsApp</span></a>
-    <a class="dock-link dock-cv" href="assets/Mursalin_CV.pdf" download="Mursalin-CV.pdf" aria-label="Download CV"><span
+    <a class="dock-link dock-cv" href="assets/Mursalin_CV.pdf" target="_blank" rel="noreferrer" download="Mursalin-CV.pdf" aria-label="Download CV"><span
         class="dock-icon">CV</span><span class="dock-label">Download CV</span></a>
   </aside>
   <div class="scroll-progress"></div>
@@ -43,7 +61,7 @@
           class="brand-name">MR. STRANGER<small>PERSONAL PORTFOLIO</small></span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
       <div class="nav-links" id="navLinks"><a href="#about">About</a><a href="#skills">Skills</a><a
-          href="#work">Projects</a><a href="#journey">Journey</a><a href="#contact" class="nav-cta">Let's talk
+          href="#work">Projects</a><a href="#journey">Journey</a><a href="assets/Mursalin_CV.pdf" target="_blank" rel="noreferrer" download="Mursalin-CV.pdf" class="nav-cv">CV ↓</a><a href="#contact" class="nav-cta">Let's talk
           <b>↗</b></a></div>
     </nav>
   </header>
@@ -62,7 +80,7 @@
         <p class="hero-description">CSE student building with Java and Android — from privacy tools like SensorGuard to
           learning web security and bug bounty practice, one honest step at a time.</p>
         <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work <span>↗</span></a><a
-            class="button button-ghost" href="assets/Mursalin_CV.pdf" download="Mursalin-CV.pdf">Download my CV
+            class="button button-cv" href="assets/Mursalin_CV.pdf" target="_blank" rel="noreferrer" download="Mursalin-CV.pdf">Download my CV
             <span>↓</span></a></div>
         <div class="hero-social"><a href="https://github.com/mursalin-decen" target="_blank" rel="noreferrer">GITHUB
             ↗</a><span></span><a href="mailto:mdmursalinahmedzamzam2004@gmail.com">EMAIL ↗</a><span></span><a
@@ -572,7 +590,7 @@
             <div class="contact-social"><a href="https://github.com/mursalin-decen" target="_blank"
                 rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/mursalin-ahmmed-b66908405/"
                 target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://wa.me/8801601983771" target="_blank"
-                rel="noreferrer">WhatsApp ↗</a><a href="assets/Mursalin_CV.pdf" download="Mursalin-CV.pdf">Download CV
+                rel="noreferrer">WhatsApp ↗</a><a href="assets/Mursalin_CV.pdf" target="_blank" rel="noreferrer" download="Mursalin-CV.pdf">Download CV
                 ↓</a></div>
           </div><a class="back-top" href="#home">BACK TO TOP ↑</a>
         </div>
