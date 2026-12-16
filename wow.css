@@ -151,3 +151,10 @@ html.no-portal .portal-intro{display:none!important}
 .portal-sub{margin-top:12px;font:9px var(--mono);letter-spacing:4px;color:#8fd8e8;opacity:0;animation:psFloat 1s cubic-bezier(.16,1,.3,1) .55s forwards}
 @media(max-width:640px){.portal-ring{width:140px;height:140px}.portal-snippets{font-size:9px}.ps2,.ps4{right:3%}.ps3,.ps7{left:3%}}
 @media(prefers-reduced-motion:reduce){.portal-intro{display:none!important}}
+
+.portal-vibe{margin-top:16px;font:500 clamp(12px,2.6vw,15px) var(--mono);color:#a8ecf5;text-shadow:0 0 14px rgba(105,227,238,.65);overflow:hidden;white-space:nowrap}
+.portal-vibe-line{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;max-width:0;border-right:2px solid rgba(105,227,238,.9);animation:portalType .95s steps(34,end) .75s forwards,portalCaret .5s step-end .75s 4}
+@keyframes portalType{to{max-width:34ch}}
+@keyframes portalCaret{50%{border-color:transparent}}
+.portal-vibe-sub{margin-top:8px;font:9px var(--mono);letter-spacing:5px;text-transform:uppercase;color:#8fd8e8;opacity:0;animation:psFloat .8s cubic-bezier(.16,1,.3,1) 1.45s forwards}
+@media(max-width:640px){.portal-vibe-sub{letter-spacing:3px}}
