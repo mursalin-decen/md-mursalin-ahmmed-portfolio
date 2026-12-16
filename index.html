@@ -15,6 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="wow.css" />
 </head>
 
 <body>
@@ -29,6 +30,7 @@
     <a class="dock-link dock-cv" href="assets/Mursalin_CV.pdf" download="Mursalin-CV.pdf" aria-label="Download CV"><span
         class="dock-icon">CV</span><span class="dock-label">Download CV</span></a>
   </aside>
+  <div class="scroll-progress"></div>
   <div class="noise"></div>
   <div class="cursor-glow"></div>
   <div class="loader" id="loader">
@@ -48,6 +50,8 @@
 
   <main>
     <section class="hero container" id="home">
+      <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+      <canvas id="particleCanvas" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse-dot"></span> AVAILABLE FOR PROJECT-BASED WORK <span
             class="eyebrow-line"></span></div>
@@ -84,6 +88,8 @@
       <div class="hero-bg-word">CREATE</div>
     </section>
 
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>JAVA<b>✳</b></span><span>ANDROID<b>✳</b></span><span>PYTHON<b>✳</b></span><span>WEB SECURITY<b>✳</b></span><span>BUG BOUNTY PRACTICE<b>✳</b></span><span>SENSORGUARD<b>✳</b></span><span>HARDWARE BUILDS<b>✳</b></span><span>DOCUMENTATION<b>✳</b></span><span>PRESENTATIONS<b>✳</b></span><span>TEAM LEADERSHIP<b>✳</b></span><span>JAVA<b>✳</b></span><span>ANDROID<b>✳</b></span><span>PYTHON<b>✳</b></span><span>WEB SECURITY<b>✳</b></span><span>BUG BOUNTY PRACTICE<b>✳</b></span><span>SENSORGUARD<b>✳</b></span><span>HARDWARE BUILDS<b>✳</b></span><span>DOCUMENTATION<b>✳</b></span><span>PRESENTATIONS<b>✳</b></span><span>TEAM LEADERSHIP<b>✳</b></span></div></div>
+
     <section class="section about-section" id="about">
       <div class="container">
         <div class="section-head reveal">
@@ -110,6 +116,13 @@
                 experience</span></div>
           </div>
         </div>
+        <div class="stats-strip">
+          <div class="stat reveal"><b data-count="15" data-suffix="+">0</b><small>PROJECTS BUILT</small></div>
+          <div class="stat reveal"><b data-count="4">0</b><small>CERTIFICATIONS</small></div>
+          <div class="stat reveal"><b data-count="39">0</b><small>APPS AUDITED · SENSORGUARD</small></div>
+          <div class="stat reveal"><b data-count="20">0</b><small>TRACKER SIGNATURES</small></div>
+        </div>
+
       </div>
     </section>
 
@@ -512,7 +525,7 @@
           </div><span class="section-aside">A STUDENT TODAY.<br />A BETTER BUILDER TOMORROW.</span>
         </div>
         <div class="journey-grid">
-          <div class="journey-main reveal">
+          <div class="journey-main reveal"><div class="timeline-progress"></div>
             <div class="timeline-item"><span class="timeline-dot"></span><small>NOW · 2026</small>
               <h3>B.Sc. in Computer Science & Engineering</h3>
               <p>Northern University of Business and Technology, Khulna · 5th semester (3rd year) ongoing.</p>
@@ -572,6 +585,7 @@
         <b>✳</b> © <span id="year"></span> MURSALIN</span><span>KHULNA, BANGLADESH</span></div>
   </footer>
   <script src="script.js"></script>
+  <script src="wow.js"></script>
 </body>
 
 </html>
