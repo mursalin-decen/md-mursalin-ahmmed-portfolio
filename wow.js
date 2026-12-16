@@ -191,7 +191,6 @@
     if (intro) intro.remove();
     return;
   }
-  try { sessionStorage.setItem('portalSeen', '1'); } catch (e) {}
   var finished = false, raf = null;
   function finish() {
     if (finished) return; finished = true;
@@ -200,7 +199,7 @@
   }
   intro.addEventListener('click', finish);
   window.addEventListener('keydown', finish, { once: true });
-  setTimeout(finish, 1750);
+  setTimeout(finish, 2050);
 
   /* binary rain (texture layer, canvas-drawn, no assets) */
   var canvas = document.getElementById('portalCanvas');
@@ -210,11 +209,13 @@
     var colW = 22, cols = Math.ceil(W / colW), drops = [];
     for (var i = 0; i < cols; i++) drops.push(Math.random() * -40);
     ctx.font = '13px monospace';
-    var last = 0;
+    var last = 0, t0 = null;
     function rain(ts) {
+      if (!t0) t0 = ts;
       if (finished) return;
       raf = requestAnimationFrame(rain);
-      if (ts - last < 50) return; last = ts;
+      var ramp = Math.min((ts - t0) / 900, 1), interval = 90 - 45 * (1 - Math.pow(1 - ramp, 2));
+      if (ts - last < interval) return; last = ts;
       ctx.fillStyle = 'rgba(8,9,16,0.16)'; ctx.fillRect(0, 0, W, H);
       for (var c = 0; c < cols; c++) {
         var ch = Math.random() > 0.5 ? '1' : '0';
@@ -234,14 +235,14 @@
     function scramble(ts) {
       if (finished) return;
       if (!start) start = ts;
-      var p = Math.min((ts - start) / 1050, 1);
+      var raw = Math.min((ts - start) / 1250, 1), p = 1 - Math.pow(1 - raw, 2);
       var solved = Math.floor(p * target.length), out = '';
       for (var i = 0; i < target.length; i++) {
         out += i < solved || target[i] === ' ' || target[i] === '.'
           ? target[i] : (Math.random() > 0.5 ? '1' : '0');
       }
       nameEl.textContent = out;
-      if (p < 1) requestAnimationFrame(scramble); else nameEl.textContent = target;
+      if (raw < 1) requestAnimationFrame(scramble); else nameEl.textContent = target;
     }
     requestAnimationFrame(scramble);
   }
