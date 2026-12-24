@@ -157,3 +157,12 @@ html{scrollbar-color:#4a4370 #080910}
 .game-text b{display:block;font:700 38px/1 var(--display);letter-spacing:-1px;color:#f2f2f8}
 .game-text span{display:block;margin-top:13px;font:11px/1.6 var(--body);color:#d6c9a8}
 @media(max-width:650px){.game-ui{gap:18px;padding:24px}.game-badge{width:82px;height:82px}.game-badge b{font-size:24px}.game-text b{font-size:30px}}
+.meaw{background:radial-gradient(circle at 82% 18%,rgba(255,183,213,.22),transparent 48%),radial-gradient(circle at 15% 85%,rgba(147,197,253,.14),transparent 50%),#0b1026}
+.meaw-ui{display:flex;align-items:center;gap:26px;padding:34px}
+.meaw-badge{width:104px;height:104px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff1f2,#fbcfe8 55%,#f472b6);box-shadow:0 16px 44px rgba(244,114,182,.35),inset 0 0 0 3px rgba(255,255,255,.4);color:#500724}
+.meaw-badge b{font:700 34px/1 var(--display)}
+.meaw-badge span{font:8px var(--mono);letter-spacing:2px;margin-top:5px}
+.meaw-text small{display:block;font:8px var(--mono);letter-spacing:1.8px;color:#f9a8d4;margin:0 0 12px}
+.meaw-text b{display:block;font:700 38px/1 var(--display);letter-spacing:-1px;color:#fdf2f8}
+.meaw-text span{display:block;margin-top:13px;font:11px/1.6 var(--body);color:#c7cbe8}
+@media(max-width:650px){.meaw-ui{gap:18px;padding:24px}.meaw-badge{width:82px;height:82px}.meaw-text b{font-size:30px}}
