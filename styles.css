@@ -166,3 +166,43 @@ html{scrollbar-color:#4a4370 #080910}
 .meaw-text b{display:block;font:700 38px/1 var(--display);letter-spacing:-1px;color:#fdf2f8}
 .meaw-text span{display:block;margin-top:13px;font:11px/1.6 var(--body);color:#c7cbe8}
 @media(max-width:650px){.meaw-ui{gap:18px;padding:24px}.meaw-badge{width:82px;height:82px}.meaw-text b{font-size:30px}}
+
+/* Gaming Corridor + new game cards (31 Dec 2026) */
+.hisu{background:radial-gradient(circle at 85% 20%,rgba(56,189,248,.25),transparent 50%),linear-gradient(120deg,rgba(34,197,94,.14),transparent 55%),#0d1a22}
+.dour{background:radial-gradient(circle at 85% 20%,rgba(244,114,182,.25),transparent 50%),linear-gradient(120deg,rgba(168,85,247,.16),transparent 55%),#1c1024}
+.hisu-ui,.dour-ui{display:flex;align-items:center;gap:26px;padding:34px}
+.hisu-badge,.dour-badge{width:104px;height:104px;flex:0 0 auto;border-radius:50%;display:grid;place-content:center;text-align:center;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25)}
+.hisu-badge b,.dour-badge b{font:700 30px var(--display);display:block}
+.hisu-badge span,.dour-badge span{font:8px var(--mono);letter-spacing:2px;opacity:.85}
+.hisu-text b,.dour-text b{display:block;font:700 38px/1.05 var(--display);margin:8px 0}
+.hisu-text span,.dour-text span{font-size:11px;color:#c9cbd8;line-height:1.6;display:block;max-width:300px}
+.games-section{background:radial-gradient(ellipse at 50% 0%,rgba(154,124,255,.16),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(105,227,238,.10),transparent 50%),linear-gradient(180deg,#090a12,#0d0a18 55%,#0b0c15)}
+.games-intro{font-size:12px;color:#a9abba;line-height:1.9;max-width:620px;margin:-25px 0 34px}
+.arcade{border:1px solid #6d5fb8;border-radius:14px;overflow:hidden;background:#0a0b16;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(154,124,255,.18);margin-bottom:26px}
+.arcade-top{display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(90deg,#17142e,#101826);border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:1px}
+.arcade-top b{flex:1;color:#e8e4f5;font-weight:600}
+.arcade-top a{color:var(--cyan)}
+.arcade-dot{width:10px;height:10px;border-radius:50%;background:#ff6d74}.arcade-dot:nth-child(2){background:#fbbf24}.arcade-dot:nth-child(3){background:#34d399}
+.arcade-screen{position:relative;aspect-ratio:16/10;background:radial-gradient(circle at 50% 45%,rgba(154,124,255,.22),transparent 60%),#070812}
+.arcade-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.arcade-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px}
+.arcade-placeholder span{font-size:52px}
+.arcade-placeholder b{font:700 30px var(--display);letter-spacing:3px;background:linear-gradient(90deg,#b6a0ff,#6ce2ec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.arcade-placeholder small{font:10px var(--mono);letter-spacing:1.5px;color:#9699ad}
+.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game-card{padding:26px 22px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#151725,#0f111d);transition:.3s}
+.game-card:hover{transform:translateY(-6px)}
+.hisu-card:hover{border-color:#38bdf8;box-shadow:0 18px 45px rgba(56,189,248,.18)}
+.dour-card:hover{border-color:#f472b6;box-shadow:0 18px 45px rgba(244,114,182,.18)}
+.cgpa-card:hover{border-color:#fbbf24;box-shadow:0 18px 45px rgba(251,191,36,.18)}
+.game-card small{font:8px var(--mono);letter-spacing:1.5px;color:var(--cyan)}
+.game-card h3{font:700 27px var(--display);margin:12px 0 9px}
+.game-card p{font-size:11px;line-height:1.85;color:#999daf;min-height:62px;margin:0 0 18px}
+.game-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.play-here{border:0;cursor:pointer;padding:12px 18px;border-radius:6px;font:700 11px var(--body);color:#090a13;background:linear-gradient(110deg,#b5a2ff,#6ddfe9);box-shadow:0 8px 26px rgba(124,108,229,.35);transition:.25s}
+.play-here:hover{transform:translateY(-2px) scale(1.03)}
+.game-actions a{font:9px var(--mono);letter-spacing:.7px;color:var(--cyan)}
+.game-actions a:hover{color:#fff}
+.games-note{font:9px var(--mono);letter-spacing:1px;color:#85899c;margin-top:24px}
+@media(max-width:900px){.games-grid{grid-template-columns:1fr}.game-card p{min-height:0}}
+@media(max-width:650px){.hisu-ui,.dour-ui{gap:18px;padding:24px}.hisu-badge,.dour-badge{width:82px;height:82px}.hisu-text b,.dour-text b{font-size:30px}.arcade-screen{aspect-ratio:4/5}.arcade-placeholder b{font-size:22px}}
