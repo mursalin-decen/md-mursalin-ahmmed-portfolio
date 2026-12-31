@@ -335,3 +335,44 @@ html{scrollbar-color:#4a4370 #080910}
 .road-edge:hover,.road-edge:focus-visible{background:rgba(42,33,88,.95);outline:none}
 @media(max-width:650px){.map-dot span{display:none}.map-dot.here span{display:inline}.road-edge{padding:8px 9px;font-size:10px}.road-signpost{font-size:8px;padding:5px 7px;bottom:88px}.road-hint{right:12px}}
 @media(prefers-reduced-motion:reduce){.booth-sign,.edge-right.show b,.edge-left.show b{animation:none}}
+
+/* Gaming Corridor: NUBTK campus, profile boards, living animation */
+.signpost-1{left:32%}.signpost-2{left:63%}.signpost-3{left:93%}
+.nubtk-campus{position:absolute;left:.5%;bottom:64px;width:250px;height:150px;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.campus-main,.campus-wing{position:absolute;bottom:0;border:2px solid rgba(255,180,150,.35);background:linear-gradient(180deg,#8a4a3a,#6e3529 70%,#5a2a20)}
+.campus-main{left:0;width:170px;height:138px;border-radius:6px 6px 0 0}
+.campus-wing{left:150px;width:96px;height:92px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#7c4033,#5f2e23)}
+.campus-main::before,.campus-wing::before{content:"";position:absolute;left:-5px;right:-5px;top:-9px;height:10px;border-radius:5px;background:#3a2340;box-shadow:0 2px 0 rgba(255,209,102,.5)}
+.campus-main i,.campus-wing i{position:absolute;inset:26px 12px 30px;background:repeating-linear-gradient(90deg,rgba(255,233,168,.95) 0 13px,transparent 13px 26px),repeating-linear-gradient(0deg,rgba(255,233,168,.9) 0 15px,transparent 15px 30px);-webkit-mask:repeating-linear-gradient(90deg,#000 0 13px,transparent 13px 26px);mask:repeating-linear-gradient(90deg,#000 0 13px,transparent 13px 26px);opacity:.9;animation:windowGlow 3.4s ease-in-out infinite alternate}
+.campus-wing i{inset:20px 10px 24px;animation-delay:1.2s}
+@keyframes windowGlow{from{opacity:.65}to{opacity:1}}
+.campus-sign{position:absolute;left:38px;top:-4px;z-index:2;padding:3px 14px;border-radius:6px;background:linear-gradient(110deg,#ffe9a8,#ffb86b);color:#4a2418;font:800 14px var(--display);letter-spacing:3px;box-shadow:0 0 18px rgba(255,184,107,.65);animation:boothGlow 2.6s ease-in-out infinite alternate}
+.campus-door{position:absolute;left:70px;bottom:0;width:30px;height:42px;border-radius:14px 14px 0 0;background:radial-gradient(circle at 50% 30%,#ffe9a8,#b86b3a);box-shadow:0 0 22px rgba(255,209,102,.55)}
+.cha-stall{position:absolute;right:-16px;bottom:0;width:54px;height:44px;border-radius:4px;background:linear-gradient(180deg,#2e7d6b,#1f5749);border:2px solid rgba(140,255,220,.35)}
+.cha-stall::before{content:"";position:absolute;left:-6px;right:-6px;top:-13px;height:14px;border-radius:8px 8px 2px 2px;background:repeating-linear-gradient(90deg,#ff8fab 0 11px,#fff3f6 11px 22px)}
+.cha-stall b{position:absolute;inset:12px 0 auto;text-align:center;color:#d8fff4;font:800 11px var(--mono);letter-spacing:2px}
+.info-board{position:absolute;bottom:112px;z-index:2;padding:7px 11px;border-radius:9px;border:1.5px solid rgba(109,223,233,.55);background:linear-gradient(180deg,rgba(29,26,69,.94),rgba(17,20,46,.94));color:#eef2ff;font:700 11px/1.45 var(--body);text-align:center;box-shadow:0 0 16px rgba(109,223,233,.28);pointer-events:none;animation:boardFloat 3.2s ease-in-out infinite alternate}
+.info-board small{color:#9fd8e8;font:600 9px var(--mono);letter-spacing:.6px}
+.info-board::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:48px;margin-left:-2px;background:#4a4480}
+.board-1{left:22.5%}.board-2{left:36.5%;animation-delay:.7s}.board-3{left:54.5%;animation-delay:1.3s}.board-4{left:85.5%;animation-delay:1.9s}
+@keyframes boardFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.road-stars{animation:twinkle 2.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.road-moon{animation:moonGlow 4s ease-in-out infinite alternate}
+@keyframes moonGlow{from{box-shadow:0 0 24px 4px rgba(255,233,168,.25)}to{box-shadow:0 0 42px 12px rgba(255,233,168,.45)}}
+.road-cloud{position:absolute;width:110px;height:26px;border-radius:999px;background:radial-gradient(ellipse at 35% 60%,rgba(220,225,255,.28),rgba(220,225,255,.06) 70%);filter:blur(2px)}
+.cloud-1{top:22px;left:-120px;animation:cloudDrift 46s linear infinite}
+.cloud-2{top:52px;left:-180px;width:150px;animation:cloudDrift 68s linear infinite;animation-delay:-30s}
+@keyframes cloudDrift{to{transform:translateX(calc(100vw + 320px))}}
+.shooting-star{position:absolute;top:34px;right:18%;width:74px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-24deg);opacity:0;animation:shoot 9s ease-in-out infinite}
+@keyframes shoot{0%,86%{opacity:0;transform:translate(0,0) rotate(-24deg)}90%{opacity:1}96%,100%{opacity:0;transform:translate(-190px,84px) rotate(-24deg)}}
+.fireflies{position:absolute;inset:0;pointer-events:none;z-index:3}
+.fireflies i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe98a;box-shadow:0 0 10px 3px rgba(255,233,138,.65);animation:firefly 5s ease-in-out infinite alternate}
+.fireflies i:nth-child(1){left:18%;bottom:86px}.fireflies i:nth-child(2){left:30%;bottom:120px;animation-delay:1s}.fireflies i:nth-child(3){left:48%;bottom:82px;animation-delay:2s}.fireflies i:nth-child(4){left:61%;bottom:126px;animation-delay:.5s}.fireflies i:nth-child(5){left:79%;bottom:88px;animation-delay:1.6s}.fireflies i:nth-child(6){left:91%;bottom:118px;animation-delay:2.6s}
+@keyframes firefly{from{transform:translate(0,0);opacity:.35}50%{opacity:1}to{transform:translate(26px,-22px);opacity:.45}}
+.road-lamp::before{animation:lampFlicker 3.8s ease-in-out infinite}
+@keyframes lampFlicker{0%,100%{opacity:1}48%{opacity:.82}52%{opacity:1}76%{opacity:.9}}
+.road-scene.walking-now .road-line{animation:dashMove .5s linear infinite}
+@keyframes dashMove{to{background-position-x:-104px}}
+@media(max-width:650px){.nubtk-campus{transform:scale(.72);transform-origin:bottom left}.info-board{font-size:9px;padding:5px 7px;bottom:104px}.board-2{display:none}}
+@media(prefers-reduced-motion:reduce){.road-stars,.road-moon,.road-cloud,.shooting-star,.fireflies i,.info-board,.campus-main i,.campus-wing i,.campus-sign,.road-lamp::before{animation:none}.shooting-star{display:none}}

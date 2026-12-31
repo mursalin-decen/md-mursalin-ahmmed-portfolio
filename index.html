@@ -661,7 +661,7 @@
         <p class="games-intro reveal">A little fun between study, code and deadlines. Move Mursalin along the road — there are 3 game booths ahead. Tap a booth and he will walk there and open the game in a new tab.</p>
 
         <div class="road-scene reveal" id="roadScene" tabindex="0" role="application" aria-label="Gaming Corridor: tap a game booth, tap the road to move Mursalin, or use left and right arrow keys and press Enter at a booth to play">
-          <div class="road-sky" aria-hidden="true"><span class="road-moon"></span><span class="road-stars"></span></div>
+          <div class="road-sky" aria-hidden="true"><span class="road-moon"></span><span class="road-stars"></span><span class="road-cloud cloud-1"></span><span class="road-cloud cloud-2"></span><span class="shooting-star"></span></div>
           <div class="road-far" id="roadFar" aria-hidden="true"></div>
           <div class="road-world" id="roadWorld">
             <div class="road-ground" aria-hidden="true"><span class="road-line"></span></div>
@@ -672,6 +672,12 @@
             <span class="road-tree" style="left:12%" aria-hidden="true"></span>
             <span class="road-tree" style="left:44%" aria-hidden="true"></span>
             <span class="road-tree" style="left:74%" aria-hidden="true"></span>
+            <div class="nubtk-campus" aria-hidden="true"><span class="campus-sign">NUBTK</span><span class="campus-main"><i></i></span><span class="campus-wing"><i></i></span><span class="campus-door"></span><span class="cha-stall"><b>CHA</b></span></div>
+            <span class="info-board board-1" aria-hidden="true">🎓 CSE Student<br><small>NUBTK · Khulna</small></span>
+            <span class="info-board board-2" aria-hidden="true">☕ Java &amp; Android<br><small>Developer</small></span>
+            <span class="info-board board-3" aria-hidden="true">🐞 Bug Bounty<br><small>Learner</small></span>
+            <span class="info-board board-4" aria-hidden="true">🚀 Co-Founder<br><small>TechService Hub</small></span>
+            <span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="road-signpost signpost-1" aria-hidden="true">MORE GAMES<br>AHEAD <b>→→</b></span><span class="road-signpost signpost-2" aria-hidden="true">1 MORE GAME<br>AHEAD <b>→</b></span><span class="road-signpost signpost-3" aria-hidden="true">← MORE GAMES<br>BEHIND</span>
             <button type="button" class="booth booth-hisu" data-booth="0" data-game="https://hisu-hero.vercel.app" data-title="Hisu Hero!" aria-label="Walk to Hisu Hero booth and play">
               <span class="booth-sign">HISU HERO!</span><span class="booth-screen">🎯</span><span class="booth-door"></span><span class="booth-base">150 LEVELS · PLAY</span>
@@ -826,11 +832,11 @@
           if(dist<4){ if(done)done(); return; }
           busy=true;
           walker.classList.toggle('face-left',target<shift);
-          walker.classList.add('walking');
+          walker.classList.add('walking'); scene.classList.add('walking-now');
           var dur=reduced?0:Math.max(450,Math.min(2400,dist*2.2));
           setShift(target,dur);
           setTimeout(function(){
-            walker.classList.remove('walking','face-left');
+            walker.classList.remove('walking','face-left'); scene.classList.remove('walking-now');
             busy=false;
             updateIndicators();
             if(done)done(); else arriveHint();
