@@ -560,7 +560,7 @@
               href="https://cgpa-bachao.vercel.app" target="_blank" rel="noreferrer">
               <div class="visual-ui game-ui">
                 <div class="game-badge"><b>4.00</b><span>CGPA</span></div>
-                <div class="game-text"><small>CSE SEMESTER RUNNER</small><b>CGPA Bachao!</b><span>Dour dao! Assignment, viva ar attendance theke palao.</span></div>
+                <div class="game-text"><small>CSE SEMESTER RUNNER</small><b>CGPA Bachao!</b><span>Run! Escape assignments, vivas and attendance.</span></div>
               </div><span class="image-link">PLAY GAME ↗</span>
             </a>
             <div class="project-info">
@@ -626,7 +626,7 @@
               href="https://prothom-dour.vercel.app" target="_blank" rel="noreferrer">
               <div class="visual-ui dour-ui">
                 <div class="dour-badge"><b>1st</b><span>RACE</span></div>
-                <div class="dour-text"><small>THE FIRST RACE</small><b>Prothom Dour</b><span>Kotigulor moddhe prothom ke hobe? Dour shuru!</span></div>
+                <div class="dour-text"><small>THE FIRST RACE</small><b>Prothom Dour</b><span>Who will finish first among millions? The race begins!</span></div>
               </div><span class="image-link">PLAY GAME ↗</span>
             </a>
             <div class="project-info">
@@ -659,6 +659,48 @@
           </div><span class="section-aside">NO LOGIN · FREE<br />PHONE + DESKTOP</span>
         </div>
         <p class="games-intro reveal">A little fun between study, code and deadlines. Three funny browser games I made — press PLAY and the game starts right here on the corridor screen, or open it full screen.</p>
+
+        <div class="road-scene reveal" id="roadScene" aria-label="Gaming Corridor road: choose a game booth and the character walks there">
+          <div class="road-sky" aria-hidden="true"><span class="road-moon"></span><span class="road-stars"></span></div>
+          <div class="road-far" id="roadFar" aria-hidden="true"></div>
+          <div class="road-world" id="roadWorld">
+            <div class="road-ground" aria-hidden="true"><span class="road-line"></span></div>
+            <span class="road-lamp" style="left:6%" aria-hidden="true"></span>
+            <span class="road-lamp" style="left:34%" aria-hidden="true"></span>
+            <span class="road-lamp" style="left:62%" aria-hidden="true"></span>
+            <span class="road-lamp" style="left:90%" aria-hidden="true"></span>
+            <span class="road-tree" style="left:12%" aria-hidden="true"></span>
+            <span class="road-tree" style="left:44%" aria-hidden="true"></span>
+            <span class="road-tree" style="left:74%" aria-hidden="true"></span>
+            <button type="button" class="booth booth-hisu" data-booth="0" data-game="https://hisu-hero.vercel.app" data-title="Hisu Hero!" aria-label="Walk to Hisu Hero booth and play">
+              <span class="booth-sign">HISU HERO!</span><span class="booth-screen">🎯</span><span class="booth-door"></span><span class="booth-base">150 LEVELS · PLAY</span>
+            </button>
+            <button type="button" class="booth booth-dour" data-booth="1" data-game="https://prothom-dour.vercel.app" data-title="Prothom Dour" aria-label="Walk to Prothom Dour booth and play">
+              <span class="booth-sign">PROTHOM DOUR</span><span class="booth-screen">🏁</span><span class="booth-door"></span><span class="booth-base">INNER-BODY RACE · PLAY</span>
+            </button>
+            <button type="button" class="booth booth-cgpa" data-booth="2" data-game="https://cgpa-bachao.vercel.app" data-title="CGPA Bachao!" aria-label="Walk to CGPA Bachao booth and play">
+              <span class="booth-sign">CGPA BACHAO!</span><span class="booth-screen">🎓</span><span class="booth-door"></span><span class="booth-base">SEMESTER RUNNER · PLAY</span>
+            </button>
+          </div>
+          <div class="walker" id="walker" aria-hidden="true">
+            <svg viewBox="0 0 80 110" role="img" aria-label="Walking character">
+              <ellipse class="walker-shadow" cx="40" cy="104" rx="20" ry="5"/>
+              <g class="walker-body">
+                <g class="limb arm arm-back"><rect x="24" y="48" width="9" height="30" rx="4.5"/></g>
+                <g class="limb leg leg-back"><rect x="31" y="72" width="10" height="30" rx="5"/></g>
+                <rect class="walker-torso" x="25" y="42" width="30" height="36" rx="11"/>
+                <rect class="walker-belt" x="25" y="70" width="30" height="7" rx="3"/>
+                <g class="limb leg leg-front"><rect x="40" y="72" width="10" height="30" rx="5"/></g>
+                <g class="limb arm arm-front"><rect x="47" y="48" width="9" height="30" rx="4.5"/></g>
+                <circle class="walker-head" cx="40" cy="27" r="16"/>
+                <path class="walker-cap" d="M23 25a17 17 0 0 1 34 0l10 2-1 5H24z"/>
+                <circle class="walker-eye" cx="47" cy="29" r="2.2"/>
+                <path class="walker-smile" d="M44 36q4 3 8 0"/>
+              </g>
+            </svg>
+          </div>
+          <p class="road-hint" id="roadHint">Pick a booth — he will walk there and start the game.</p>
+        </div>
         <div class="arcade reveal">
           <div class="arcade-top"><span class="arcade-dot"></span><span class="arcade-dot"></span><span class="arcade-dot"></span><b id="arcadeTitle">GAMING CORRIDOR — pick a game</b><a id="arcadeFull" href="https://hisu-hero.vercel.app" target="_blank" rel="noreferrer">FULL SCREEN ↗</a></div>
           <div class="arcade-screen">
@@ -760,16 +802,67 @@
   <script defer src="/_vercel/insights/script.js"></script>
 
     <script>
-      document.querySelectorAll('.play-here').forEach(function(btn){
-        btn.addEventListener('click',function(){
-          var frame=document.getElementById('arcadeFrame');
-          frame.src=btn.dataset.game; frame.hidden=false;
+      (function(){
+        var scene=document.getElementById('roadScene'),world=document.getElementById('roadWorld'),
+            far=document.getElementById('roadFar'),walker=document.getElementById('walker'),
+            hint=document.getElementById('roadHint'),frame=document.getElementById('arcadeFrame'),
+            booths=[].slice.call(document.querySelectorAll('.booth')),
+            reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            current=-1,busy=false;
+        function shiftFor(booth){
+          var max=Math.max(0,world.scrollWidth-scene.clientWidth);
+          var target=booth.offsetLeft+booth.offsetWidth/2-scene.clientWidth*0.62;
+          return Math.max(0,Math.min(max,target));
+        }
+        function setShift(px,dur){
+          world.style.transitionDuration=dur+'ms';
+          far.style.transitionDuration=dur+'ms';
+          world.style.transform='translate3d('+(-px)+'px,0,0)';
+          far.style.transform='translate3d('+(-px*0.35)+'px,0,0)';
+        }
+        function layout(){ if(current>=0) setShift(shiftFor(booths[current]),0); }
+        window.addEventListener('resize',layout);
+        function openGame(url,title){
+          frame.src=url; frame.hidden=false;
           document.getElementById('arcadePlaceholder').hidden=true;
-          document.getElementById('arcadeTitle').textContent='NOW PLAYING — '+btn.dataset.title;
-          document.getElementById('arcadeFull').href=btn.dataset.game;
-          document.querySelector('.arcade').scrollIntoView({behavior:'smooth',block:'center'});
+          document.getElementById('arcadeTitle').textContent='NOW PLAYING — '+title;
+          document.getElementById('arcadeFull').href=url;
+          document.querySelector('.arcade').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+        }
+        function walkTo(i,url,title){
+          if(busy) return;
+          var booth=booths[i];
+          if(i===current){ openGame(url,title); return; }
+          busy=true;
+          booths.forEach(function(b){b.classList.remove('open','active');});
+          booth.classList.add('active');
+          var from=world.getBoundingClientRect().left-scene.getBoundingClientRect().left;
+          var to=-shiftFor(booth), dist=Math.abs(to-from);
+          var dur=reduced?0:Math.max(900,Math.min(2400,dist*2.2));
+          walker.classList.toggle('face-left',to>from);
+          walker.classList.add('walking');
+          hint.textContent='Walking to '+title+' …';
+          setShift(-to,dur);
+          setTimeout(function(){
+            walker.classList.remove('walking','face-left');
+            booth.classList.add('open');
+            current=i; busy=false;
+            hint.textContent='Welcome to '+title+' — enjoy the game!';
+            setTimeout(function(){ openGame(url,title); },reduced?0:650);
+          },dur+60);
+        }
+        booths.forEach(function(b){
+          b.addEventListener('click',function(){ walkTo(+b.dataset.booth,b.dataset.game,b.dataset.title); });
         });
-      });
+        document.querySelectorAll('.play-here').forEach(function(btn){
+          btn.addEventListener('click',function(){
+            var i=booths.findIndex(function(b){return b.dataset.game===btn.dataset.game;});
+            scene.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+            setTimeout(function(){ walkTo(i<0?0:i,btn.dataset.game,btn.dataset.title); },reduced?0:450);
+          });
+        });
+        layout();
+      })();
     </script>
 </body>
 

@@ -206,3 +206,54 @@ html{scrollbar-color:#4a4370 #080910}
 .games-note{font:9px var(--mono);letter-spacing:1px;color:#85899c;margin-top:24px}
 @media(max-width:900px){.games-grid{grid-template-columns:1fr}.game-card p{min-height:0}}
 @media(max-width:650px){.hisu-ui,.dour-ui{gap:18px;padding:24px}.hisu-badge,.dour-badge{width:82px;height:82px}.hisu-text b,.dour-text b{font-size:30px}.arcade-screen{aspect-ratio:4/5}.arcade-placeholder b{font-size:22px}}
+
+/* ===== Gaming Corridor walking road ===== */
+.road-scene{position:relative;height:340px;border:1px solid #6d5fb8;border-radius:14px;overflow:hidden;margin-bottom:26px;background:linear-gradient(180deg,#141233 0%,#1d1a45 46%,#2a2158 62%,#17142e 63%,#100e20 100%);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(154,124,255,.16)}
+.road-sky{position:absolute;inset:0;pointer-events:none}
+.road-moon{position:absolute;top:26px;right:7%;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe9a8 60%,#f5cf6b);box-shadow:0 0 34px 8px rgba(255,233,168,.35)}
+.road-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 8% 18%,#fff,transparent),radial-gradient(1.6px 1.6px at 22% 9%,#cfe9ff,transparent),radial-gradient(2px 2px at 38% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 12%,#ffe9a8,transparent),radial-gradient(2px 2px at 68% 26%,#fff,transparent),radial-gradient(1.6px 1.6px at 82% 14%,#cfe9ff,transparent),radial-gradient(2px 2px at 93% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 47% 34%,#fff,transparent);opacity:.85}
+.road-far{position:absolute;left:0;bottom:96px;width:260%;height:150px;pointer-events:none;will-change:transform;transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1);background:linear-gradient(180deg,transparent 0 34%,rgba(24,20,56,.9) 34%),repeating-linear-gradient(90deg,rgba(24,20,56,.9) 0 70px,transparent 70px 96px,rgba(32,26,72,.9) 96px 180px,transparent 180px 214px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+.road-far:before{content:"";position:absolute;inset:38px 0 0;background-image:radial-gradient(3px 4px at 40px 30px,rgba(255,214,120,.9),transparent),radial-gradient(3px 4px at 130px 55px,rgba(160,230,255,.9),transparent),radial-gradient(3px 4px at 240px 25px,rgba(255,214,120,.85),transparent),radial-gradient(3px 4px at 360px 60px,rgba(255,180,220,.85),transparent);background-size:460px 110px}
+.road-world{position:absolute;left:0;top:0;width:240%;height:100%;will-change:transform;transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+.road-ground{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,#3b3568 0 8px,#26224a 8px 14px,#1b1936 14px);border-top:3px solid #8f7fe8}
+.road-line{position:absolute;left:0;right:0;top:48px;height:6px;background:repeating-linear-gradient(90deg,#ffe9a8 0 54px,transparent 54px 104px);opacity:.85;border-radius:3px}
+.road-lamp{position:absolute;bottom:92px;width:5px;height:104px;background:#4a4480;border-radius:3px}
+.road-lamp:before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff6cf,#ffd66e 65%,transparent 72%);box-shadow:0 0 26px 10px rgba(255,214,110,.4)}
+.road-tree{position:absolute;bottom:90px;width:9px;height:52px;background:#3d2f4f;border-radius:4px}
+.road-tree:before{content:"";position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 38% 32%,#3fae7c,#1e6b4c 70%)}
+.booth{position:absolute;bottom:88px;width:190px;padding:0;border:0;background:none;cursor:pointer;color:#fff;font-family:var(--body);text-align:center;transition:filter .3s}
+.booth-hisu{left:13%}.booth-dour{left:44%}.booth-cgpa{left:75%}
+.booth-sign{display:block;margin:0 auto 6px;padding:8px 6px;border-radius:9px;font:700 14px var(--display);letter-spacing:1px;color:#0b0a16;background:linear-gradient(110deg,#b5a2ff,#6ddfe9);box-shadow:0 0 22px rgba(140,220,240,.45)}
+.booth-dour .booth-sign{background:linear-gradient(110deg,#ffb3c8,#ff8fab)}
+.booth-cgpa .booth-sign{background:linear-gradient(110deg,#ffe9a8,#ffc46b)}
+.booth-screen{display:grid;place-content:center;height:86px;margin:0 14px;border:4px solid #4a4480;border-bottom:0;border-radius:12px 12px 0 0;background:radial-gradient(circle at 50% 40%,rgba(140,220,240,.35),transparent 65%),#12102a;font-size:40px;transition:.45s}
+.booth-door{display:block;height:44px;margin:0 34px;background:linear-gradient(90deg,#2c2760 49%,#191640 50%);border:3px solid #4a4480;border-top:0;transform-origin:left center;transition:transform .65s cubic-bezier(.5,0,.2,1),background .4s}
+.booth-base{display:block;margin-top:6px;font:700 9px var(--mono);letter-spacing:1.4px;color:#cfd2e8}
+.booth:hover,.booth:focus-visible{filter:brightness(1.18);outline:none}
+.booth:focus-visible .booth-screen{border-color:var(--cyan)}
+.booth.active .booth-screen{background:radial-gradient(circle at 50% 40%,rgba(255,233,168,.55),transparent 68%),#1a1740}
+.booth.open .booth-door{transform:perspective(300px) rotateY(-72deg);background:linear-gradient(90deg,#ffe9a8,#ffb86b)}
+.booth.open .booth-screen{box-shadow:0 0 34px rgba(255,214,110,.55)}
+.walker{position:absolute;left:34%;bottom:44px;width:86px;z-index:5;pointer-events:none;transition:transform .3s}
+.walker svg{width:100%;height:auto;overflow:visible}
+.walker-shadow{fill:rgba(0,0,0,.4)}
+.walker-head{fill:#f2c49b}.walker-cap{fill:#ff8fab}.walker-eye{fill:#241f3a}
+.walker-smile{fill:none;stroke:#241f3a;stroke-width:2;stroke-linecap:round}
+.walker-torso{fill:#6ddfe9}.walker-belt{fill:#4a4480}
+.limb rect{fill:#3b3568}.arm rect{fill:#f2c49b}
+.limb{transform-box:fill-box;transform-origin:50% 8%}
+.walker-body{transform-box:fill-box;transform-origin:50% 100%}
+.walker.walking .walker-body{animation:walkBob .42s ease-in-out infinite alternate}
+.walker.walking .leg-front{animation:swing .42s ease-in-out infinite alternate}
+.walker.walking .leg-back{animation:swing .42s ease-in-out infinite alternate-reverse}
+.walker.walking .arm-front{animation:swing .42s ease-in-out infinite alternate-reverse}
+.walker.walking .arm-back{animation:swing .42s ease-in-out infinite alternate}
+.walker.face-left{transform:scaleX(-1)}
+@keyframes swing{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+@keyframes walkBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.road-hint{position:absolute;left:16px;bottom:12px;z-index:6;margin:0;padding:8px 12px;border-radius:20px;background:rgba(10,9,24,.72);border:1px solid rgba(160,150,230,.4);font:600 11px var(--body);color:#e8e6ff;backdrop-filter:blur(6px)}
+@media(max-width:650px){.road-scene{height:300px}.road-world{width:320%}.booth{width:158px;bottom:84px}.booth-screen{height:70px;font-size:32px}.booth-sign{font-size:12px}.walker{width:70px;left:26%;bottom:40px}.road-hint{font-size:10px;max-width:78%}}
+@media(prefers-reduced-motion:reduce){.walker.walking .walker-body,.walker.walking .limb{animation:none}.road-world,.road-far{transition:none}}
+
+.arcade-placeholder[hidden],.arcade-screen iframe[hidden]{display:none!important}
+.booth-base{line-height:1.7;padding-bottom:2px}
