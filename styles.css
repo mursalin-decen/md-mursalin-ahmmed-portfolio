@@ -306,3 +306,32 @@ html{scrollbar-color:#4a4370 #080910}
 .games-links a{color:#a9abba;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
 .games-links a:hover{color:var(--cyan)}
 .games-note{margin-top:10px}
+
+/* Gaming Corridor discoverability: more games ahead */
+.road-signpost{position:absolute;bottom:96px;z-index:2;padding:7px 10px;border:2px solid #ffd166;border-radius:8px;background:linear-gradient(180deg,#2a2158,#17142e);color:#ffe9a8;font:700 10px/1.5 var(--mono);letter-spacing:1px;text-align:center;box-shadow:0 0 18px rgba(255,209,102,.35);pointer-events:none}
+.road-signpost::after{content:"";position:absolute;left:50%;top:100%;width:5px;height:42px;margin-left:-2px;background:#6b5ca5;border-radius:2px}
+.road-signpost b{color:#6ddfe9;font-size:13px}
+.signpost-1{left:27%}.signpost-2{left:58%}.signpost-3{left:88%}
+.booth-sign{animation:boothGlow 2.2s ease-in-out infinite alternate}
+@keyframes boothGlow{from{filter:brightness(1)}to{filter:brightness(1.16)}}
+.road-map{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(10,9,24,.72);border:1px solid rgba(160,150,230,.45);backdrop-filter:blur(6px);max-width:94%}
+.map-dot{display:flex;align-items:center;gap:6px;border:0;background:none;color:#a9abba;cursor:pointer;padding:2px;font:600 10px var(--body);white-space:nowrap}
+.map-dot i{display:grid;place-content:center;width:20px;height:20px;border-radius:50%;border:2px solid #6d5fb8;background:#17142e;color:#cfd2e8;font:700 10px var(--mono);font-style:normal;transition:.25s}
+.map-dot.near i{border-color:#6ddfe9}
+.map-dot.here{color:#fff}
+.map-dot.here i{background:linear-gradient(135deg,#b5a2ff,#6ddfe9);color:#0b0a16;box-shadow:0 0 14px rgba(109,223,233,.7);transform:scale(1.15)}
+.map-dot:hover,.map-dot:focus-visible{color:#fff;outline:none}
+.map-dot:focus-visible i{outline:2px solid var(--cyan);outline-offset:2px}
+.map-line{width:22px;height:2px;background:repeating-linear-gradient(90deg,#6d5fb8 0 5px,transparent 5px 10px)}
+.road-edge{position:absolute;top:50%;transform:translateY(-50%);z-index:7;display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid rgba(109,223,233,.65);background:rgba(13,12,34,.82);color:#e8e6ff;cursor:pointer;font:700 11px var(--body);opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(6px)}
+.road-edge b{font-size:20px;line-height:1;color:#6ddfe9}
+.edge-right{right:0;border-radius:14px 0 0 14px;border-right:0}
+.edge-left{left:0;border-radius:0 14px 14px 0;border-left:0}
+.road-edge.show{opacity:1;pointer-events:auto}
+.edge-right.show b{animation:chevR .8s ease-in-out infinite alternate}
+.edge-left.show b{animation:chevL .8s ease-in-out infinite alternate}
+@keyframes chevR{from{transform:translateX(0)}to{transform:translateX(5px)}}
+@keyframes chevL{from{transform:translateX(0)}to{transform:translateX(-5px)}}
+.road-edge:hover,.road-edge:focus-visible{background:rgba(42,33,88,.95);outline:none}
+@media(max-width:650px){.map-dot span{display:none}.map-dot.here span{display:inline}.road-edge{padding:8px 9px;font-size:10px}.road-signpost{font-size:8px;padding:5px 7px;bottom:88px}.road-hint{right:12px}}
+@media(prefers-reduced-motion:reduce){.booth-sign,.edge-right.show b,.edge-left.show b{animation:none}}

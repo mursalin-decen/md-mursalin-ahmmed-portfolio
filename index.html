@@ -658,7 +658,7 @@
             <h2>Need a break?<br /><em>Play a quick game.</em></h2>
           </div><span class="section-aside">NO LOGIN · FREE<br />PHONE + DESKTOP</span>
         </div>
-        <p class="games-intro reveal">A little fun between study, code and deadlines. Move Mursalin along the road — tap a booth and he will walk there and open the game in a new tab.</p>
+        <p class="games-intro reveal">A little fun between study, code and deadlines. Move Mursalin along the road — there are 3 game booths ahead. Tap a booth and he will walk there and open the game in a new tab.</p>
 
         <div class="road-scene reveal" id="roadScene" tabindex="0" role="application" aria-label="Gaming Corridor: tap a game booth, tap the road to move Mursalin, or use left and right arrow keys and press Enter at a booth to play">
           <div class="road-sky" aria-hidden="true"><span class="road-moon"></span><span class="road-stars"></span></div>
@@ -672,6 +672,7 @@
             <span class="road-tree" style="left:12%" aria-hidden="true"></span>
             <span class="road-tree" style="left:44%" aria-hidden="true"></span>
             <span class="road-tree" style="left:74%" aria-hidden="true"></span>
+            <span class="road-signpost signpost-1" aria-hidden="true">MORE GAMES<br>AHEAD <b>→→</b></span><span class="road-signpost signpost-2" aria-hidden="true">1 MORE GAME<br>AHEAD <b>→</b></span><span class="road-signpost signpost-3" aria-hidden="true">← MORE GAMES<br>BEHIND</span>
             <button type="button" class="booth booth-hisu" data-booth="0" data-game="https://hisu-hero.vercel.app" data-title="Hisu Hero!" aria-label="Walk to Hisu Hero booth and play">
               <span class="booth-sign">HISU HERO!</span><span class="booth-screen">🎯</span><span class="booth-door"></span><span class="booth-base">150 LEVELS · PLAY</span>
             </button>
@@ -683,7 +684,14 @@
             </button>
           </div>
           <div class="walker" id="walker" aria-hidden="true"><span class="walker-ground"></span><span class="walker-sprite" role="img" aria-label="Mursalin 2.5D character"></span></div>
-          <p class="road-hint" id="roadHint">Tap a booth — Mursalin will walk there and open the game. Tap the road or use ← → to move him.</p>
+          <div class="road-map" role="navigation" aria-label="Game booths on the road">
+            <button type="button" class="map-dot" data-map="0" aria-label="Walk to booth 1, Hisu Hero"><i>1</i><span>Hisu Hero!</span></button><span class="map-line" aria-hidden="true"></span>
+            <button type="button" class="map-dot" data-map="1" aria-label="Walk to booth 2, Prothom Dour"><i>2</i><span>Prothom Dour</span></button><span class="map-line" aria-hidden="true"></span>
+            <button type="button" class="map-dot" data-map="2" aria-label="Walk to booth 3, CGPA Bachao"><i>3</i><span>CGPA Bachao!</span></button>
+          </div>
+          <button type="button" class="road-edge edge-left" id="edgeLeft" aria-label="Walk to previous game booth"><b>‹‹</b><span id="edgeLeftText">1 game behind</span></button>
+          <button type="button" class="road-edge edge-right" id="edgeRight" aria-label="Walk to next game booth"><span id="edgeRightText">2 more games ahead</span><b>››</b></button>
+          <p class="road-hint" id="roadHint">You are at booth 1 of 3 — 2 more games ahead → Tap a booth to play.</p>
         </div>
         <p class="games-links reveal">SOURCE: <a href="https://github.com/mursalin-decen/hisu-hero" target="_blank" rel="noreferrer">Hisu Hero! ↗</a> · <a href="https://github.com/mursalin-decen/prothom-dour" target="_blank" rel="noreferrer">Prothom Dour ↗</a> · <a href="https://github.com/mursalin-decen/cgpa-bachao" target="_blank" rel="noreferrer">CGPA Bachao! ↗</a></p>
         <p class="games-note reveal">Games conceived, directed and tested by me; implementation built with AI assistance.</p>
@@ -766,7 +774,7 @@
       (function(){
         var scene=document.getElementById('roadScene'),world=document.getElementById('roadWorld'),
             far=document.getElementById('roadFar'),walker=document.getElementById('walker'),
-            hint=document.getElementById('roadHint'),
+            hint=document.getElementById('roadHint'),edgeL=document.getElementById('edgeLeft'),edgeR=document.getElementById('edgeRight'),edgeLT=document.getElementById('edgeLeftText'),edgeRT=document.getElementById('edgeRightText'),mapDots=[].slice.call(document.querySelectorAll('.map-dot')),
             booths=[].slice.call(document.querySelectorAll('.booth')),
             reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
             current=-1,busy=false,shift=0;
@@ -789,10 +797,28 @@
           booths.forEach(function(b,i){ var d=Math.abs(boothCenter(b)-pos); if(d<bestDist){bestDist=d;best=i;} });
           return {index:best,dist:bestDist};
         }
+        function updateIndicators(){
+          var pos=shift+walkerCenter(),ahead=[],behind=[],n=nearestBooth();
+          if(current>=0){ booths.forEach(function(b,i){ if(i>current)ahead.push(i); else if(i<current)behind.push(i); }); }
+          else booths.forEach(function(b,i){ var c=boothCenter(b); if(c>pos+170)ahead.push(i); else if(c<pos-170)behind.push(i); });
+          edgeR.classList.toggle('show',ahead.length>0);
+          edgeL.classList.toggle('show',behind.length>0);
+          if(ahead.length)edgeRT.textContent=ahead.length+(ahead.length===1?' more game ahead':' more games ahead');
+          if(behind.length)edgeLT.textContent=behind.length+(behind.length===1?' game behind':' games behind');
+          mapDots.forEach(function(d,i){ d.classList.toggle('here',current===i||(current<0&&n.dist<170&&n.index===i)); d.classList.toggle('near',n.index===i); });
+          return {ahead:ahead,behind:behind,nearest:n};
+        }
+        function walkOnly(i){
+          if(busy)return;
+          booths.forEach(function(b){b.classList.remove('open','active');});
+          hint.textContent='Walking to '+booths[i].dataset.title+' …';
+          moveTo(shiftFor(booths[i]),function(){ current=i; updateIndicators(); hint.textContent='You are at '+booths[i].dataset.title+' ('+(i+1)+' of 3) — tap the booth to play.'+(i<2?' '+(2-i)+' more game'+(i===1?'':'s')+' ahead →':' ← 2 games behind'); });
+        }
         function arriveHint(){
           var n=nearestBooth();
-          if(n.dist<130){ current=n.index; hint.textContent='At '+booths[n.index].dataset.title+' — press Enter or tap the booth to play.'; }
-          else{ current=-1; hint.textContent='Tap a booth — Mursalin will walk there and open the game. Tap the road or use ← → to move him.'; }
+          var ind=updateIndicators();
+          if(n.dist<170){ current=n.index; hint.textContent='You are at '+booths[n.index].dataset.title+' ('+(n.index+1)+' of 3) — tap the booth to play.'+(ind.ahead.length?' '+ind.ahead.length+' more game'+(ind.ahead.length===1?'':'s')+' ahead →':'')+(ind.behind.length?' ← '+ind.behind.length+' game'+(ind.behind.length===1?'':'s')+' behind':''); }
+          else{ current=-1; hint.textContent=(ind.ahead.length?ind.ahead.length+' more game'+(ind.ahead.length===1?'':'s')+' ahead → ':'')+(ind.behind.length?'← '+ind.behind.length+' behind · ':'')+'Tap a booth to play, or tap the road to move.'; }
         }
         function moveTo(target,done){
           target=Math.max(0,Math.min(maxShift(),target));
@@ -806,10 +832,11 @@
           setTimeout(function(){
             walker.classList.remove('walking','face-left');
             busy=false;
+            updateIndicators();
             if(done)done(); else arriveHint();
           },dur+60);
         }
-        function layout(){ setShift(Math.min(shift,maxShift()),0); }
+        function layout(){ setShift(Math.min(shift,maxShift()),0); updateIndicators(); }
         window.addEventListener('resize',layout);
         function openGame(url,title,tab){
           if(tab&&!tab.closed){ tab.location.href=url; }
@@ -830,7 +857,7 @@
           hint.textContent='Walking to '+title+' …';
           moveTo(shiftFor(booth),function(){
             booth.classList.add('open');
-            current=i;
+            current=i; updateIndicators();
             hint.textContent='Welcome to '+title+' — enjoy the game!';
             setTimeout(function(){ openGame(url,title,tab); },reduced?0:650);
           });
@@ -838,11 +865,14 @@
         booths.forEach(function(b){
           b.addEventListener('click',function(e){ e.stopPropagation(); walkTo(+b.dataset.booth,b.dataset.game,b.dataset.title); });
         });
+        edgeR.addEventListener('click',function(e){ e.stopPropagation(); var ind=updateIndicators(); if(ind.ahead.length)walkOnly(ind.ahead[0]); });
+        edgeL.addEventListener('click',function(e){ e.stopPropagation(); var ind=updateIndicators(); if(ind.behind.length)walkOnly(ind.behind[ind.behind.length-1]); });
+        mapDots.forEach(function(d){ d.addEventListener('click',function(e){ e.stopPropagation(); walkOnly(+d.dataset.map); }); });
         scene.addEventListener('click',function(e){
           if(busy) return;
           var rect=scene.getBoundingClientRect();
           var worldX=(e.clientX-rect.left)+shift;
-          booths.forEach(function(b){b.classList.remove('open','active');});
+          booths.forEach(function(b){b.classList.remove('open','active');}); current=-1;
           hint.textContent='Walking …';
           moveTo(worldX-walkerCenter());
         });
@@ -850,7 +880,7 @@
           if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
             e.preventDefault();
             if(busy) return;
-            booths.forEach(function(b){b.classList.remove('open','active');});
+            booths.forEach(function(b){b.classList.remove('open','active');}); current=-1;
             hint.textContent='Walking …';
             moveTo(shift+(e.key==='ArrowRight'?220:-220));
           }else if(e.key==='Enter'||e.key===' '){
