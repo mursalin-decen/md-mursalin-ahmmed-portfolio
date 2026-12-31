@@ -658,7 +658,7 @@
             <h2>Need a break?<br /><em>Play a quick game.</em></h2>
           </div><span class="section-aside">NO LOGIN · FREE<br />PHONE + DESKTOP</span>
         </div>
-        <p class="games-intro reveal">A little fun between study, code and deadlines. Three funny browser games I made — press PLAY and the game starts right here on the corridor screen, or open it full screen.</p>
+        <p class="games-intro reveal">A little fun between study, code and deadlines. Three funny browser games I made — press PLAY, watch him walk to the booth, and the game opens in a new tab.</p>
 
         <div class="road-scene reveal" id="roadScene" aria-label="Gaming Corridor road: choose a game booth and the character walks there">
           <div class="road-sky" aria-hidden="true"><span class="road-moon"></span><span class="road-stars"></span></div>
@@ -684,13 +684,6 @@
           </div>
           <div class="walker" id="walker" aria-hidden="true"><span class="walker-ground"></span><span class="walker-sprite" role="img" aria-label="Mursalin 2.5D character"></span></div>
           <p class="road-hint" id="roadHint">Pick a booth — he will walk there and start the game.</p>
-        </div>
-        <div class="arcade reveal">
-          <div class="arcade-top"><span class="arcade-dot"></span><span class="arcade-dot"></span><span class="arcade-dot"></span><b id="arcadeTitle">GAMING CORRIDOR — pick a game</b><a id="arcadeFull" href="https://hisu-hero.vercel.app" target="_blank" rel="noreferrer">FULL SCREEN ↗</a></div>
-          <div class="arcade-screen">
-            <div class="arcade-placeholder" id="arcadePlaceholder"><span>🕹️</span><b>INSERT COIN</b><small>Press PLAY HERE on any game below</small></div>
-            <iframe id="arcadeFrame" title="Gaming Corridor game player" loading="lazy" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
-          </div>
         </div>
         <div class="games-grid">
           <article class="game-card reveal hisu-card">
@@ -789,7 +782,7 @@
       (function(){
         var scene=document.getElementById('roadScene'),world=document.getElementById('roadWorld'),
             far=document.getElementById('roadFar'),walker=document.getElementById('walker'),
-            hint=document.getElementById('roadHint'),frame=document.getElementById('arcadeFrame'),
+            hint=document.getElementById('roadHint'),
             booths=[].slice.call(document.querySelectorAll('.booth')),
             reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
             current=-1,busy=false;
@@ -806,17 +799,21 @@
         }
         function layout(){ if(current>=0) setShift(shiftFor(booths[current]),0); }
         window.addEventListener('resize',layout);
-        function openGame(url,title){
-          frame.src=url; frame.hidden=false;
-          document.getElementById('arcadePlaceholder').hidden=true;
-          document.getElementById('arcadeTitle').textContent='NOW PLAYING — '+title;
-          document.getElementById('arcadeFull').href=url;
-          document.querySelector('.arcade').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+        function openGame(url,title,tab){
+          if(tab&&!tab.closed){ tab.location.href=url; }
+          else{ window.open(url,'_blank','noopener'); }
+          hint.textContent='Opening '+title+' in a new tab — enjoy the game!';
         }
-        function walkTo(i,url,title){
-          if(busy) return;
+        function reserveTab(){
+          var tab=window.open('about:blank','_blank');
+          if(tab){ try{ tab.document.write('<title>Walking to the booth…</title><body style="background:#141233;color:#fff;font-family:sans-serif;display:grid;place-content:center;height:100vh;margin:0"><h2>Walking to the booth…</h2></body>'); }catch(e){} }
+          return tab;
+        }
+        function walkTo(i,url,title,tab){
+          if(busy){ if(tab&&!tab.closed) tab.close(); return; }
+          if(!tab) tab=reserveTab();
           var booth=booths[i];
-          if(i===current){ openGame(url,title); return; }
+          if(i===current){ openGame(url,title,tab); return; }
           busy=true;
           booths.forEach(function(b){b.classList.remove('open','active');});
           booth.classList.add('active');
@@ -832,7 +829,7 @@
             booth.classList.add('open');
             current=i; busy=false;
             hint.textContent='Welcome to '+title+' — enjoy the game!';
-            setTimeout(function(){ openGame(url,title); },reduced?0:650);
+            setTimeout(function(){ openGame(url,title,tab); },reduced?0:650);
           },dur+60);
         }
         booths.forEach(function(b){
@@ -841,8 +838,9 @@
         document.querySelectorAll('.play-here').forEach(function(btn){
           btn.addEventListener('click',function(){
             var i=booths.findIndex(function(b){return b.dataset.game===btn.dataset.game;});
+            var tab=reserveTab();
             scene.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
-            setTimeout(function(){ walkTo(i<0?0:i,btn.dataset.game,btn.dataset.title); },reduced?0:450);
+            setTimeout(function(){ walkTo(i<0?0:i,btn.dataset.game,btn.dataset.title,tab); },reduced?0:450);
           });
         });
         layout();
