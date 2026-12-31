@@ -257,3 +257,34 @@ html{scrollbar-color:#4a4370 #080910}
 
 .arcade-placeholder[hidden],.arcade-screen iframe[hidden]{display:none!important}
 .booth-base{line-height:1.7;padding-bottom:2px}
+
+/* ===== Gaming Corridor compact refinement ===== */
+.games-section{padding:84px 0}
+.games-section .section-head{margin-bottom:30px}
+.games-intro{margin-bottom:22px}
+.road-scene{height:232px;margin-bottom:18px}
+.road-far{bottom:64px;height:104px}
+.road-ground{height:64px}
+.road-line{top:32px}
+.road-lamp{bottom:60px;height:72px}
+.road-tree{bottom:58px;height:36px}
+.road-tree:before{width:42px;height:42px;bottom:24px}
+.road-moon{width:32px;height:32px;top:16px}
+.booth{bottom:56px;width:158px}
+.booth-sign{font-size:12px;padding:6px 5px;margin-bottom:4px}
+.booth-screen{height:56px;font-size:28px;margin:0 16px}
+.booth-door{height:30px;margin:0 38px}
+.booth-base{font-size:8px;margin-top:3px}
+.walker{width:60px;left:36%;bottom:26px}
+.walker-torso{fill:#8ec9ee}
+.walker-tie{fill:#26356e}
+.walker-pack{fill:#2b2f4a;stroke:#8f7fe8;stroke-width:2}
+.walker-hair circle{fill:#241a16}
+.limb rect{fill:#7d8499}
+.arm rect{fill:#f2c49b}
+.road-hint{bottom:9px;left:12px;padding:6px 10px;font-size:10px}
+.arcade{margin-bottom:18px}
+.arcade-screen{aspect-ratio:21/10}
+.game-card{padding:20px 20px}
+.game-card p{min-height:0}
+@media(max-width:650px){.games-section{padding:64px 0}.road-scene{height:208px}.booth{width:132px;bottom:52px}.booth-screen{height:48px;font-size:24px}.booth-sign{font-size:11px}.walker{width:52px;left:28%;bottom:24px}.arcade-screen{aspect-ratio:4/5}}
