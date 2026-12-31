@@ -298,3 +298,11 @@ html{scrollbar-color:#4a4370 #080910}
 @keyframes walkerIdle{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @media(max-width:650px){.walker{width:96px;height:96px;left:24%;bottom:14px}}
 @media(prefers-reduced-motion:reduce){.walker-sprite,.walker.walking .walker-sprite{animation:none}}
+
+/* Gaming Corridor: character-first control, no card row */
+.road-scene{cursor:pointer;margin-bottom:14px}
+.road-scene:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.games-links{font:9px var(--mono);letter-spacing:1.2px;color:#85899c;margin:0}
+.games-links a{color:#a9abba;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
+.games-links a:hover{color:var(--cyan)}
+.games-note{margin-top:10px}
