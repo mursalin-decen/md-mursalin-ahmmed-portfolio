@@ -376,3 +376,59 @@ html{scrollbar-color:#4a4370 #080910}
 @keyframes dashMove{to{background-position-x:-104px}}
 @media(max-width:650px){.nubtk-campus{transform:scale(.72);transform-origin:bottom left}.info-board{font-size:9px;padding:5px 7px;bottom:104px}.board-2{display:none}}
 @media(prefers-reduced-motion:reduce){.road-stars,.road-moon,.road-cloud,.shooting-star,.fireflies i,.info-board,.campus-main i,.campus-wing i,.campus-sign,.road-lamp::before{animation:none}.shooting-star{display:none}}
+
+/* Gaming Corridor: neon arcade booths are the heroes */
+.road-scene{height:254px}
+.nubtk-campus{opacity:.52;filter:saturate(.72) brightness(.82) drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.info-board{opacity:.62;filter:saturate(.75)}
+.road-signpost{opacity:.78}
+.road-stars{opacity:.5}.road-lamp,.road-tree{opacity:.72}.fireflies{opacity:.55}
+.booth{--neon:#22e6ff;--neon2:#ffe93d;--neon-soft:rgba(34,230,255,.55);bottom:42px;width:178px;z-index:4;padding:10px 10px 8px;border-radius:16px;isolation:isolate;transition:transform .28s ease,filter .28s ease}
+.booth-dour{--neon:#ff2e88;--neon2:#ff7a3d;--neon-soft:rgba(255,46,136,.55)}
+.booth-cgpa{--neon:#39ff88;--neon2:#ffd93d;--neon-soft:rgba(57,255,136,.5)}
+.booth::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:linear-gradient(180deg,rgba(16,14,42,.96),rgba(10,9,30,.98));border:2.5px solid var(--neon);box-shadow:0 0 6px var(--neon),0 0 22px var(--neon-soft),0 0 52px var(--neon-soft),inset 0 0 18px var(--neon-soft);animation:neonBorder 2.6s ease-in-out infinite}
+.booth::after{content:"";position:absolute;left:2%;right:2%;bottom:-17px;height:24px;z-index:-2;border-radius:50%;background:radial-gradient(ellipse,var(--neon-soft),transparent 68%);filter:blur(3px);animation:neonSpill 2.2s ease-in-out infinite alternate}
+@keyframes neonBorder{0%,100%{box-shadow:0 0 6px var(--neon),0 0 20px var(--neon-soft),0 0 46px var(--neon-soft),inset 0 0 16px var(--neon-soft)}48%{box-shadow:0 0 9px var(--neon),0 0 30px var(--neon-soft),0 0 68px var(--neon-soft),inset 0 0 24px var(--neon-soft)}52%{box-shadow:0 0 4px var(--neon),0 0 14px var(--neon-soft),0 0 34px var(--neon-soft),inset 0 0 10px var(--neon-soft)}56%{box-shadow:0 0 9px var(--neon),0 0 32px var(--neon-soft),0 0 72px var(--neon-soft),inset 0 0 24px var(--neon-soft)}}
+@keyframes neonSpill{from{opacity:.55;transform:scaleX(.92)}to{opacity:1;transform:scaleX(1.06)}}
+.booth-sign{position:relative;margin:0 0 8px;padding:8px 4px;border:2px solid var(--neon2);border-radius:10px;background:rgba(5,5,20,.92);color:#fff;font:800 16px var(--display);letter-spacing:1.2px;text-shadow:0 0 6px var(--neon2),0 0 14px var(--neon2),0 0 28px var(--neon);box-shadow:0 0 12px var(--neon-soft),inset 0 0 12px rgba(0,0,0,.8);animation:neonFlicker 4.2s linear infinite}
+.booth-dour .booth-sign{animation-delay:1.4s}.booth-cgpa .booth-sign{animation-delay:2.6s}
+@keyframes neonFlicker{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.55}43%{opacity:1}44%{opacity:.7}45%,78%{opacity:1}79%{opacity:.6}80%{opacity:1}}
+.booth-screen{position:relative;display:grid;place-content:center;height:66px;margin:0;overflow:hidden;border:2.5px solid var(--neon);border-radius:12px;background:radial-gradient(circle at 50% 88%,var(--neon-soft),transparent 62%),linear-gradient(180deg,#191640,#07061c);box-shadow:inset 0 0 22px var(--neon-soft),0 0 16px var(--neon-soft)}
+.booth-screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px);pointer-events:none}
+.booth-screen::after{content:"";position:absolute;left:-40%;top:0;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:screenSweep 3.2s ease-in-out infinite}
+@keyframes screenSweep{0%,55%{transform:translateX(0)}85%,100%{transform:translateX(430%)}}
+.booth-icon{position:relative;z-index:1;font-size:38px;line-height:1;filter:drop-shadow(0 0 10px var(--neon)) drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.icon-hisu{animation:iconBob 1.15s ease-in-out infinite alternate}
+.icon-dour{animation:iconRace 1s ease-in-out infinite alternate}
+.icon-cgpa{animation:iconJump 1.25s ease-in-out infinite}
+@keyframes iconBob{from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+@keyframes iconRace{from{transform:translateX(-13px) rotate(-5deg)}to{transform:translateX(13px) rotate(5deg)}}
+@keyframes iconJump{0%,100%{transform:translateY(3px) scale(1)}45%{transform:translateY(-8px) scale(1.08) rotate(-4deg)}65%{transform:translateY(-4px) rotate(3deg)}}
+.booth-arc{position:absolute;left:18%;right:18%;bottom:9px;height:22px;border-top:3px dotted var(--neon2);border-radius:50%;opacity:.9;filter:drop-shadow(0 0 5px var(--neon2));animation:arcPulse 1.3s ease-in-out infinite alternate}
+@keyframes arcPulse{from{opacity:.35;transform:scaleX(.9)}to{opacity:1;transform:scaleX(1.05)}}
+.booth-door{height:24px;margin:7px 30px 0;border:2px solid var(--neon);border-radius:7px 7px 0 0;background:linear-gradient(90deg,rgba(255,255,255,.14) 49%,rgba(0,0,0,.35) 50%),linear-gradient(180deg,#241f5e,#100e2c);box-shadow:inset 0 0 12px var(--neon-soft)}
+.booth-play{position:relative;z-index:2;display:inline-block;margin-top:-13px;padding:6px 20px;border:2px solid #fff;border-radius:999px;background:linear-gradient(110deg,var(--neon),var(--neon2));color:#0a0920;font:800 13px var(--display);letter-spacing:1.6px;box-shadow:0 0 16px var(--neon),0 0 34px var(--neon-soft);animation:playPulse 1.15s ease-in-out infinite alternate}
+@keyframes playPulse{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.09);filter:brightness(1.18)}}
+.booth-base{margin-top:6px;color:#fff;font:700 9.5px var(--mono);letter-spacing:1.8px;text-shadow:0 0 8px var(--neon)}
+.booth-sparks{position:absolute;inset:-16px -8px;z-index:3;pointer-events:none}
+.booth-sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--neon2);box-shadow:0 0 10px 3px var(--neon-soft);animation:sparkFloat 2.4s ease-in-out infinite alternate}
+.booth-sparks i:nth-child(1){left:4%;top:24%}.booth-sparks i:nth-child(2){right:5%;top:16%;animation-delay:.5s;background:var(--neon)}.booth-sparks i:nth-child(3){left:10%;bottom:18%;animation-delay:1s}.booth-sparks i:nth-child(4){right:9%;bottom:26%;animation-delay:1.5s;background:var(--neon)}.booth-sparks i:nth-child(5){left:48%;top:-2px;animation-delay:.8s}
+@keyframes sparkFloat{from{transform:translateY(5px) scale(.7);opacity:.35}to{transform:translateY(-11px) scale(1.25);opacity:1}}
+.booth:hover,.booth:focus-visible{transform:translateY(-5px) scale(1.045);filter:brightness(1.14);outline:none;z-index:6}
+.booth:focus-visible::before{border-color:#fff}
+.booth.active{transform:translateY(-4px) scale(1.04);filter:brightness(1.18)}
+.booth.active::before,.booth.open::before{box-shadow:0 0 12px var(--neon),0 0 42px var(--neon-soft),0 0 90px var(--neon-soft),inset 0 0 30px var(--neon-soft)}
+.booth.open .booth-door{background:linear-gradient(90deg,var(--neon2),var(--neon))}
+@media(max-width:650px){.road-scene{height:232px}.booth{width:154px;bottom:40px;padding:8px 8px 7px}.booth-sign{font-size:13.5px;padding:7px 2px}.booth-screen{height:56px}.booth-icon{font-size:32px}.booth-door{height:20px;margin:6px 26px 0}.booth-play{font-size:12px;padding:5px 17px}.booth-base{font-size:8.5px}}
+@media(prefers-reduced-motion:reduce){.booth::before,.booth::after,.booth-sign,.booth-screen::after,.booth-icon,.booth-arc,.booth-play,.booth-sparks i{animation:none}.booth:hover,.booth:focus-visible,.booth.active{transform:none}}
+/* Neon booth fit: sign clear of mini-map */
+.road-scene{height:258px}
+.booth{bottom:36px;padding:8px 9px 7px}
+.booth-sign{font-size:15px;padding:6px 4px;margin-bottom:6px}
+.booth-screen{height:52px}
+.booth-icon{font-size:32px}
+.booth-door{height:17px;margin-top:5px}
+.booth-play{margin-top:-11px;padding:5px 18px;font-size:12.5px}
+.booth-base{margin-top:5px}
+@media(max-width:650px){.road-scene{height:238px}.booth{bottom:34px;width:150px}.booth-sign{font-size:13px;padding:6px 2px}.booth-screen{height:46px}.booth-icon{font-size:28px}.booth-door{height:14px}}
+.booth .booth-sign{background:rgba(5,5,20,.94)}
